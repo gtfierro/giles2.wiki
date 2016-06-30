@@ -206,8 +206,6 @@ For a sample source, here's the same data point with 4 different units of time. 
 archiver does not add additional time resolution, so if our source published in milliseconds, querying for data as micro- or nanoseconds would not return
 more detailed information. The sample source here reported in nanoseconds.
 
-**Also note that the nanosecond representation is returned in scientific notation. This is a known issue and will be fixed in an upcoming release**
-
 ```
 smap> select data before now as s where uuid = "50e4113d-f58e-468f-b197-8b90a49d42e9";
 {
@@ -246,7 +244,7 @@ smap> select data before now as ns where uuid = "50e4113d-f58e-468f-b197-8b90a49
 {
   "Readings": [
     [
-    1.431290271944557e+18,
+    1431290271944557000.0,
     577
     ]
   ],
