@@ -164,6 +164,39 @@ The `where-clause` construction is used in nearly all sMAP queries, not just `se
 You can access stored data from multiple streams by using a data query. Data matching the indicated ranges will be returned for each of the
 streams that match the provided `where-clause`.
 
+#### Statistical, Window Queries
+
+All of the above queries can be turned into statistical or window queries.
+
+Replacing `data` with `statistical(pw) data` (where pw is the log of the number of nanoseconds in each bucket) will return the count, min, mean and max of each data bucket in addition to the time. For example:
+
+``` select statistical(44) data in (now, now -30d) where uuid = '3c911217-4a40-3992-9e16-80f66b3178ee'```
+
+gives (abbreviated)
+
+```javascript
+  {
+      [
+        "Wed Jun 29 20:51:24 2016", 
+        2931, 
+        210.01917147648646, 
+        220.6892385008838, 
+        345.5599136329745
+      ], 
+      [
+        "Thu Jun 30 01:44:37 2016", 
+        2930, 
+        207.3469011094518, 
+        218.79780907820253, 
+        415.23502109807436
+      ]
+    ], 
+    "uuid": "3c911217-4a40-3992-9e16-80f66b3178ee"
+  }
+```
+
+Likewise, BtrDB supports querying windows of arbitrary size. Giles can query this using `window(size)`, where `size` is some time string: `1234567s` or `5min` or `1d - 3h`, etc. The data returned follows the same form as above: count, min, mean and max in addition to time.
+
 #### As
 
 The `as` component allows a query to specify what units of time it would like the data returned as. The default is milliseconds, but the user
@@ -339,6 +372,7 @@ AND have the same API key as the query invoker.
 
 <p class="message">
 <b>delete</b> tag-list <b>where</b> where-clause
+<b>delete data in</b> (start-reference, end-reference) <b>where</b> where-clause
 <b>delete where</b> where-clause
 </p>
 
@@ -356,4 +390,10 @@ Example of removing set of documents
 
 ```bash
 smap> delete where Path like "/oldsensordeployment/.*"
+```
+
+Example of removing data ranges
+
+```
+smap> delete data in (now, now -5min) where Path = "a/b/c";
 ```
