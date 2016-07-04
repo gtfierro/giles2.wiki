@@ -87,3 +87,15 @@ func main() {
 }
 
 ```
+
+## Tools to Help
+
+https://github.com/gtfierro/savepoint is a convenient command line utility for attaching/removing/viewing archive requests on URIs.
+
+You can try it out with
+
+```bash
+$ go get github.com/gtfierro/savepoint
+$ go install github.com/gtfierro/savepoint
+$ savepoint -h
+```
