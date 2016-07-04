@@ -39,13 +39,13 @@ An ArchiveRequest (PO 2.0.8.0/32) is a MsgPack map with the following keys:
 
 ### ObjectBuilder Expressions
 
-# ObjectBuilder
+You can think of objectbuilder expressions as format-agnostic JSON expressions.
 
-Objectbuilder takes simple string expressiosn and uses them to extract parts of
+Objectbuilder takes simple string expression and uses it to extract parts of
 larger arrays, slices, maps, structs, or combinations thereof.
 
 
-## Syntax
+#### Syntax
 
 Its just normal object syntax:
 
@@ -64,7 +64,7 @@ Examples:
 * `key1[3].key3`: return the value of key3 from the 4th item of the array at key1
 * `[:].key1`: return a list of values of key1 from every item in the root array
 
-## Usage
+#### Usage
 
 For now, this operates on `interface{}`s.
 
