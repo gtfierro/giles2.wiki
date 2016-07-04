@@ -83,7 +83,7 @@ func main() {
     myExpression := "key1[0]"
 
     fmt.Println(ob.Eval(ob.Parse(myExpression), myObject))
-    // -> "b"
+    // -> "a"
 }
 
 ```
