@@ -12,12 +12,14 @@ Entityfile=path/to/myentityfile.ent
 Namespace=service base uri
 ListenNS=scratch.ns
 Enabled=false
+Address=localhost:28589
 ```
 
 * `Entityfile`: relative path to the entity Giles will run as
 * `Namespace`: The base service URI. If given as `scratch.ns`, then Giles will establish its URIs as `scratch.ns/s.giles/0/i.archiver/slot/query`, `scratch.ns/s.giles/0/i.archiver/signal/+`
 * `ListenNS`: The namespace that this Giles instance subscribes to to listen for Archive Requests (see below). To subscribe to multiple namespaces, include this option several times.
 * `Enabled`: if false, it won't run any of the BW code
+* `Address`: address of the local BW router. Helpful if running this from inside a container
 
 ## Permissions
 
