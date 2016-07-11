@@ -2,6 +2,28 @@ How to interface with Giles using BOSSWAVE.
 
 This documentation assumes the base URI of the archiver to be `uri/s.giles/0/i.archiver`.
 
+## Configuring
+
+The Giles configuration file contains the following fields to configure BOSSWAVE:
+
+```ini
+[BOSSWAVE]
+Entityfile=path/to/myentityfile.ent
+Namespace=service base uri
+ListenNS=scratch.ns
+Enabled=false
+```
+
+* `Entityfile`: relative path to the entity Giles will run as
+* `Namespace`: The base service URI. If given as `scratch.ns`, then Giles will establish its URIs as `scratch.ns/s.giles/0/i.archiver/slot/query`, `scratch.ns/s.giles/0/i.archiver/signal/+`
+* `ListenNS`: The namespace that this Giles instance subscribes to to listen for Archive Requests (see below). To subscribe to multiple namespaces, include this option several times.
+* `Enabled`: if false, it won't run any of the BW code
+
+## Permissions
+
+From its base URI, Giles needs permission to subscribe on the `query` slot and publish on all of its signals.
+It also needs `C*` permissions on a namespace.
+
 ## Querying Data
 
 Query requests are sent to `<base URI>/query` and have the structure
