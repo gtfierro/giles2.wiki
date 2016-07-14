@@ -123,3 +123,11 @@ $ go get github.com/gtfierro/savepoint
 $ go install github.com/gtfierro/savepoint
 $ savepoint -h
 ```
+
+https://github.com/gtfierro/giles2/tree/master/clients/bosswave is a command line utility for querying a BOSSWAVE Archiver
+
+```bash
+$ go get https://github.com/gtfierro/giles2/tree/master/clients/bosswave
+$ go install https://github.com/gtfierro/giles2/tree/master/clients/bosswave
+$ bosswave query -a gabe.ns -q "select *"
+```
