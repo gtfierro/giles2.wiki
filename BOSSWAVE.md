@@ -127,8 +127,8 @@ $ savepoint -h
 https://github.com/gtfierro/giles2/tree/master/clients/bosswave is a command line utility for querying a BOSSWAVE Archiver
 
 ```bash
-$ go get https://github.com/gtfierro/giles2/tree/master/clients/gquery
-$ go install https://github.com/gtfierro/giles2/tree/master/clients/gquery
+$ go get https://github.com/gtfierro/giles2/clients/gquery
+$ go install https://github.com/gtfierro/giles2/clients/gquery
 $ gquery query -a gabe.ns -q "select *"
 $ # alternatively...
 $ gquery iquery -a gabe.ns
