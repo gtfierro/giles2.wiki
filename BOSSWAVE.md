@@ -58,6 +58,7 @@ An ArchiveRequest (PO 2.0.8.0/32) is a MsgPack map with the following keys:
 - Value (required) `string`: this is an objectbuilder expression (see below) determining how to extract the value to be archived from published messages
 - Time (optional) `string`: objectbuilder expression determining how to extract the value from the received message. If not included, it uses the time the message was received on the server
 - TimeParse (optional) `string`: Golang time parse string (https://golang.org/pkg/time/#Parse)
+- InheritMetadata (optional, defaults to true), `bool`: if true, it inherits metadata from increasing URI prefixes
 - MetadataURI (optional) `string`: a base URI to scan for metadata. If value is `<uri>`, then the archiver scans `<uri>/!meta/+` for metadata key/value pairs.
 - MetadataExpr (optional) `string`: objectbuilder expression to search for a key-value structure in a message for metadata
 
